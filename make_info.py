@@ -20,7 +20,7 @@
   breaker{x,y,s} (отбойный молоток, y — остриё) | cable{x1,x2,y,w} (кабель в грунте) | spark{x,y,r} (вспышка тока)
   shovel{x,y,s} | locator{x,y,s} (трассоискатель) | flag{x,y,s} (метка трассы) | fence{x,y,w,h} (металлический забор)
   flame{x,y,s} (пламя, мерцает само) | smoke{x,y,s} (дым) | extinguisher{x,y,s} (огнетушитель) | weld{x,y,s} (искры сварки, мерцают)
-  foam{x,y,w,h} (плиты горючего утеплителя, y — верх) | hvac{x,y,s} (наружный блок теплового насоса) | ladder{x,y1,y2,w} (лестница в разрезе) | horn{x,y,s} (сирена тревоги)
+  foam{x,y,w,h} (плиты горючего утеплителя, y — верх) | hvac{x,y,s} (наружный блок теплового насоса) | ladder{x,y1,y2,w} (лестница в разрезе) | lean{x,y,h,ang,w} (приставная лестница под углом) | horn{x,y,s} (сирена тревоги)
   blocks{x,y,nx,ny,bw,bh} (штабель бетонных блоков на поддоне: x — середина, y — низ) | plan{x,y,s} (лист чертежа/проекта, x,y — центр)
   worker.mask: true — сварочная маска
   move.rot у любого элемента: поворот вокруг move.pivot (опрокидывание)
@@ -525,6 +525,14 @@ def d_ladder(d, e):
     x, a, b, w = e["x"], e["y1"], e["y2"], e.get("w", 70)
     for k in range(int(a) + 25, int(b), 38): d.rectangle([x - w / 2, k - 4, x + w / 2, k + 4], fill=C["steel2"])
     for px in (x - w / 2, x + w / 2): d.rectangle([px - 6, a, px + 6, b], fill=C["steel"], outline=C["steel2"], width=2)
+
+def d_lean(d, e):
+    """Приставная лестница под углом: x,y — низ (опора), h — длина, ang — наклон от вертикали в градусах (+ вправо), w — ширина."""
+    x, y, h, w = e["x"], e["y"], e.get("h", 400), e.get("w", 60); a = math.radians(e.get("ang", 15))
+    ux, uy = math.sin(a), -math.cos(a); px, py = math.cos(a) * w / 2, math.sin(a) * w / 2
+    for sx in (-1, 1): d.line([(x + sx * px, y + sx * py), (x + sx * px + ux * h, y + sx * py + uy * h)], fill=C["steel"], width=12)
+    for k in range(1, int(h / 38)):
+        cx, cy = x + ux * 38 * k, y + uy * 38 * k; d.line([(cx - px, cy - py), (cx + px, cy + py)], fill=C["steel2"], width=7)
 
 def d_horn(d, e):
     """Сирена тревоги: x,y — центр, s."""
