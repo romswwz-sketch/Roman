@@ -15,10 +15,9 @@
 - **Без повторов.** Случай, чей источник уже есть в `state.json` → `done` (Shorts) или `long` (длинные ролики), повторно не брать — ни в Shorts, ни в длинный ролик.
 
 ## 1. Подготовка сервера
-```bash
-mkdir -p /home/user/kaska && cd /home/user/kaska
-```
-Скачать все файлы проекта из артефакта (Artifact read, `paths` = все файлы из списка `scope: "files"`, `out_dir` = /home/user/kaska).
+С 26.12.2026 проект хранится в GitHub-репозитории **romswwz-sketch/roman** (ветка `main`); страница-артефакт больше не обновляется.
+Подключить репозиторий к сессии (add_repo, owner `romswwz-sketch`, repo `roman`, access `push`) и клонировать, как скажет add_repo, в `/home/user/roman`. Все команды ниже — из этой папки (`/home/user/roman` вместо прежней `/home/user/kaska`).
+Видео, звук и папки сборки в git не попадают (`.gitignore`).
 ```bash
 dpkg -s fonts-inter >/dev/null 2>&1 || (apt-get update -qq && apt-get install -y -qq fonts-inter)
 pip install -q edge-tts==7.4.1
@@ -67,7 +66,8 @@ SendUserFile (status `proactive`): `<id>.mp4`, `<id>_s_oblozhkoy.mp4`, `<id>_obl
 
 ## 7. Журнал
 Обновить `state.json`: убрать тему из `queue`, добавить в `done` (date, id, title, source, status).
-Опубликовать в тот же артефакт: сначала Artifact read, затем publish с `url` артефакта и `files: {"state.json": ...}` (и новые/изменённые скрипты, если правил).
+Сохранить в репозиторий: `git add` нужные файлы (state.json, episodes/<id>.json, изменённые скрипты), коммит, затем `git pull --rebase origin main` и `git push origin main`.
+Если push отклонён (другая задача успела раньше) — снова `git pull --rebase` и push. Если при rebase конфликт в state.json — `git rebase --abort`, `git reset --soft origin/main`, `git checkout origin/main -- state.json`, заново внести свою запись в state.json скриптом, закоммитить и push.
 
 
 ## 8. По запросу: ИИ-реконструкция через Canva (только в интерактивном чате)
@@ -81,8 +81,8 @@ SendUserFile (status `proactive`): `<id>.mp4`, `<id>_s_oblozhkoy.mp4`, `<id>_obl
 - Темы: 6 реальных случаев, источников которых нет в `done`, `queue` (сценарии) и `long`. Проверить скриптом по ссылкам.
 - Структура: крючок → 6 блоков (`chapter` «ОШИБКА №6…1» → `case` → 2 `bad` с пунктами СН КР → `ok` «Как правильно» с решением суда) → памятка → подписка. 5–7 минут.
 - Папка ролика: `slides.py` (S: тип, заголовок, tag/ref, голос, shots, опции), `scenes.py` (SC: сцены), `build.py` (MEMO, cover, имя файла; `run(work)`). Образец — `long/long02_*.py`.
-- Озвучка: файлы кешируются в `<папка>/audio/`; сервис голоса часто даёт таймаут — повторять (см. `long/long02_tts_all.py`). Сборка: `cd <папка> && python3 /home/user/kaska/make_long.py .`
+- Озвучка: файлы кешируются в `<папка>/audio/`; сервис голоса часто даёт таймаут — повторять (см. `long/long02_tts_all.py`). Сборка: `cd <папка> && python3 /home/user/roman/make_long.py .`
 - Каждое слово `word` у элемента должно звучать после слова начала своего кадра (иначе сборка падает «Слово … не найдено»).
 - Проверить: лист кадров (`fps=1/6, tile=6x12`), громкость ≈ −14 LUFS (ebur128), главы в `<имя>_glavy.txt`.
 - Отправить: mp4, `_oblozhka.jpg`, `_youtube.txt` (3 названия, описание с главами, ❌-пункты с нормами, 6 ссылок, «Схемы условные», теги).
-- После «ок» пользователя записать ролик в `state.json` → `long` (date, id, title, sources) и опубликовать.
+- После «ок» пользователя записать ролик в `state.json` → `long` (date, id, title, sources) и сохранить в репозиторий (раздел 7).
