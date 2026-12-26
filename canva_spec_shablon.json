@@ -1,0 +1,130 @@
+{
+ "schema_version": 1,
+ "blueprint": {
+  "id": "generic",
+  "selection_reason": "No template covers a construction-safety reconstruction; the free film fits a short documentary-style clip of one place and one event."
+ },
+ "brief": {
+  "objective": "Show, as a clearly labelled reconstruction, <the hazard and how the incident happened>, and in the last shot how it is done safely.",
+  "audience": "Construction workers and foremen in Kyrgyzstan watching a safety Short on YouTube",
+  "placement": "YouTube Shorts, vertical; voice-over, captions and labels are added later in editing",
+  "subject": "Fictional reconstruction, not real footage: <subject>",
+  "verified_claims": [],
+  "call_to_action": "none"
+ },
+ "output": {
+  "engine": "h3max",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 15,
+  "resolution": "768p"
+ },
+ "visual_direction": {
+  "concept": "<calm routine -> the overlooked hazard -> the incident (no visible injury) -> silent aftermath symbol -> the safe way>",
+  "setting": "<one concrete building site, overcast day>",
+  "look": "Real handheld documentary recording: flat overcast daylight, muted colours, natural pace.",
+  "continuity": "<same place and the same worker clothing in every shot>"
+ },
+ "storyboard": [
+  {
+   "id": "setup",
+   "start_ms": 0,
+   "end_ms": 3000,
+   "intention": "Hook: ordinary task with the hazard visible",
+   "framing": "...",
+   "action": "...; end state: ...",
+   "camera_movement": "Locked-off.",
+   "lighting": "Flat overcast daylight",
+   "reference_ids": [
+    "worker"
+   ],
+   "dialogue": "",
+   "transition": "cut"
+  },
+  {
+   "id": "hazard",
+   "start_ms": 3000,
+   "end_ms": 6000,
+   "intention": "The fatal detail close up",
+   "framing": "...",
+   "action": "...",
+   "camera_movement": "Slow push in.",
+   "lighting": "same",
+   "reference_ids": [],
+   "dialogue": "",
+   "transition": "cut"
+  },
+  {
+   "id": "incident",
+   "start_ms": 6000,
+   "end_ms": 9000,
+   "intention": "The danger happens, no person shown being hurt",
+   "framing": "...",
+   "action": "...",
+   "camera_movement": "Locked-off.",
+   "lighting": "same",
+   "reference_ids": [],
+   "dialogue": "",
+   "transition": "cut"
+  },
+  {
+   "id": "aftermath",
+   "start_ms": 9000,
+   "end_ms": 12000,
+   "intention": "Silent warning: abandoned hard hat / tool",
+   "framing": "...",
+   "action": "...",
+   "camera_movement": "Slow pull back.",
+   "lighting": "same",
+   "reference_ids": [],
+   "dialogue": "",
+   "transition": "cut"
+  },
+  {
+   "id": "safe",
+   "start_ms": 12000,
+   "end_ms": 15000,
+   "intention": "The right way: the same task done safely (guardrail / shoring / harness ...)",
+   "framing": "...",
+   "action": "...",
+   "camera_movement": "Slow push in.",
+   "lighting": "same",
+   "reference_ids": [
+    "worker"
+   ],
+   "dialogue": "",
+   "transition": "fade"
+  }
+ ],
+ "reference_images": [
+  {
+   "id": "worker",
+   "role": "presenter",
+   "subject_kind": "fictional",
+   "description": "Fictional construction worker",
+   "preserve_details": [
+    "yellow hard hat",
+    "orange hi-vis vest",
+    "grey work jacket",
+    "work gloves"
+   ],
+   "source": {
+    "kind": "generate",
+    "image_prompt": "Full-body phone photo of an ordinary adult construction worker on a building site, yellow hard hat, orange hi-vis vest over a grey work jacket, dark work trousers, work boots, work gloves, whole figure in frame, overcast daylight, no lettering or logos"
+   }
+  }
+ ],
+ "audio": {
+  "mode": "none",
+  "music": "none",
+  "ambience": "<site sounds matching each shot; deep rumble/impact at the incident; quiet after>"
+ },
+ "constraints": [
+  "Fictional reconstruction only; no real person or real incident footage",
+  "No injury, blood or body anywhere; no person shown under, inside or hit by the danger",
+  "No captions, subtitles, titles, signs, logos or lettering anywhere in the frame",
+  "No music"
+ ],
+ "assumptions": [
+  "Voice-over, captions and the 'Reconstruction (AI)' label are added later in editing"
+ ]
+}

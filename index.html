@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Конвейер «Каска и Правила»</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, everyday tool for one channel owner
+   IDEA a construction-site sign board: safety yellow on black, hazard stripe
+   PICTURE the run sheet: today's episode and the queue as a board of plates
+   COLOUR black ground band, safety yellow, white, red for violations
+   TYPE Inter 900 + Inter
+   LAYOUT laptop: header band, then journal and queue side by side; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f2f2f2);--mut:light-dark(#555555,#a8a8a8);--line:light-dark(#e2e2e2,#2b2b2b);--yel:#ffd400;--red:#e3262f;--card:light-dark(#f6f6f4,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:#111;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.hz{height:14px;background:repeating-linear-gradient(-45deg,var(--yel) 0 22px,#111 22px 44px)}
+.top{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.top img{width:84px;height:84px;border-radius:50%;background:#000}
+h1{font-weight:900;font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0}
+h1 b{color:var(--yel)}
+.sub{color:#cfcfcf;margin:6px 0 0;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:24px}
+.stat{border:1px solid #333;border-radius:10px;padding:12px 14px}
+.stat strong{display:block;font-size:30px;font-weight:900;color:var(--yel);white-space:nowrap}
+.stat span{color:#cfcfcf;font-size:14px}
+.cols{display:grid;gap:28px}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+h2{font-weight:900;font-size:24px;letter-spacing:-.01em;margin:0 0 12px}
+.ep{border-left:6px solid var(--yel);background:var(--card);border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px}
+.ep .d{color:var(--mut);font-size:14px;white-space:nowrap}
+.ep .t{font-weight:600}
+.ep a{color:inherit;font-size:14px;overflow-wrap:anywhere}
+ol{margin:0;padding:0;list-style:none;counter-reset:q}
+ol li{counter-increment:q;display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+ol li::before{content:counter(q);font-weight:900;background:#111;color:var(--yel);border-radius:6px;min-width:30px;text-align:center;font-size:15px;padding:2px 0}
+ol li:first-child{font-weight:600}
+ol li:first-child::after{content:"следующий";margin-left:auto;font-size:13px;color:#111;background:var(--yel);border-radius:20px;padding:1px 10px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;counter-reset:s}
+.steps div{counter-increment:s;background:var(--card);border-radius:10px;padding:14px 16px}
+.steps div::before{content:counter(s);display:block;font-weight:900;font-size:22px;color:var(--red)}
+.files{color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+.err{color:var(--red)}
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <img src="logo.png" alt="Логотип канала">
+    <div><h1>Каска и Правила: <b>ежедневный выпуск</b></h1>
+    <p class="sub">Каждый день новая сессия Claude делает Shorts: реальный случай, анимированные схемы и разбор ошибок по нормам КР. Готовые файлы приходят уведомлением.</p></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong id="nDone">–</strong><span>видео готово</span></div>
+    <div class="stat"><strong id="nQueue">–</strong><span>тем в очереди</span></div>
+    <div class="stat"><strong id="nLong">–</strong><span>длинных роликов</span></div>
+    <div class="stat"><strong>10:47</strong><span>каждый день, Бишкек</span></div>
+    <div class="stat"><strong>09:13</strong><span>напоминание: что публиковать сегодня</span></div>
+    <div class="stat"><strong>вс 12:38</strong><span>длинный ролик, Бишкек</span></div>
+  </div>
+</div></header>
+<div class="hz"></div>
+
+<main class="band"><div class="wrap cols">
+  <section><h2>Журнал выпусков</h2><div id="done"><p>Загрузка…</p></div></section>
+  <section><h2>Очередь тем</h2><ol id="queue"></ol>
+    <h2 style="margin-top:28px">Длинные ролики 16:9</h2><div id="long"><p>Пока нет.</p></div>
+    <p class="files">Каждое воскресенье в 12:38 — ролик из 6 новых случаев. Правило: случай из длинного ролика не идёт в Shorts, и наоборот.</p></section>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Что происходит каждый день</h2>
+  <div class="steps">
+    <div>Берётся следующая тема из очереди или свежий случай из пресс-релизов HSE.</div>
+    <div>Пишется сценарий 45–60 секунд, пункты сверяются с СН КР.</div>
+    <div>Код рисует анимированные схемы: элементы появляются на нужных словах.</div>
+    <div>Скрипт добавляет голос, субтитры, звук и обложку. ИИ-реконструкция в Canva — по вашей просьбе в чате.</div>
+    <div>Вам приходят видео, обложка и текст для YouTube с инструкцией.</div>
+  </div>
+  <p class="files">Файлы проекта: RUNBOOK.md, state.json, make_ai.py, make_info.py, make_long.py, make_v3.py, make_pro.py, make_cover.py, make_short.py, make_video.py, canva_spec_shablon.json, primer_epizoda.json, scenarii_sluchai.md, kontent_plan.md, norms.txt, logo.png</p>
+</div></section>
+
+<script>
+{
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  fetch("state.json").then(r => r.json()).then(st => {
+    const done = (st.done || []).slice().reverse();
+    document.getElementById("nDone").textContent = done.length;
+    document.getElementById("nQueue").textContent = (st.queue || []).length;
+    document.getElementById("done").innerHTML = done.length ? done.map(e =>
+      `<div class="ep"><div class="d">${esc(e.date)} · ${esc(e.status)}</div><div class="t">${esc(e.title)}</div>` +
+      (e.source ? `<a href="${esc(e.source)}">Источник</a>` : "") + `</div>`).join("") : "<p>Пока пусто.</p>";
+    const lg = (st.long || []).slice().reverse();
+    document.getElementById("nLong").textContent = lg.length;
+    if (lg.length) document.getElementById("long").innerHTML = lg.map(e =>
+      `<div class="ep"><div class="d">${esc(e.date)} · ${esc(e.format)}</div><div class="t">${esc(e.title)}</div>` +
+      `<div class="d">${(e.sources || []).length} случаев · ${esc(e.status)}</div></div>`).join("");
+    document.getElementById("queue").innerHTML = (st.queue || []).map(q => `<li>${esc(q.title)}</li>`).join("") ||
+      "<li>Очередь пуста: берутся новые случаи из пресс-релизов HSE.</li>";
+  }).catch(() => { document.getElementById("done").innerHTML = '<p class="err">Не удалось загрузить журнал.</p>'; });
+}
+</script>
+
+</body></html>
