@@ -21,6 +21,7 @@
   shovel{x,y,s} | locator{x,y,s} (трассоискатель) | flag{x,y,s} (метка трассы) | fence{x,y,w,h} (металлический забор)
   flame{x,y,s} (пламя, мерцает само) | smoke{x,y,s} (дым) | extinguisher{x,y,s} (огнетушитель) | weld{x,y,s} (искры сварки, мерцают)
   foam{x,y,w,h} (плиты горючего утеплителя, y — верх) | hvac{x,y,s} (наружный блок теплового насоса) | ladder{x,y1,y2,w} (лестница в разрезе) | lean{x,y,h,ang,w} (приставная лестница под углом) | horn{x,y,s} (сирена тревоги)
+  flatbed{x,y,s,posts} (бортовая машина с манипулятором, стойки на платформе) | mast{x,y,h,lit} (передвижная осветительная мачта)
   blocks{x,y,nx,ny,bw,bh} (штабель бетонных блоков на поддоне: x — середина, y — низ) | plan{x,y,s} (лист чертежа/проекта, x,y — центр)
   worker.mask: true — сварочная маска
   move.rot у любого элемента: поворот вокруг move.pivot (опрокидывание)
@@ -533,6 +534,31 @@ def d_lean(d, e):
     for sx in (-1, 1): d.line([(x + sx * px, y + sx * py), (x + sx * px + ux * h, y + sx * py + uy * h)], fill=C["steel"], width=12)
     for k in range(1, int(h / 38)):
         cx, cy = x + ux * 38 * k, y + uy * 38 * k; d.line([(cx - px, cy - py), (cx + px, cy + py)], fill=C["steel2"], width=7)
+
+def d_flatbed(d, e):
+    """Бортовая машина с манипулятором (кабина справа): x — середина платформы, y — низ колёс, s; posts — стойки на платформе (True/False)."""
+    x, y, s = e["x"], e["y"], e.get("s", 1.0); bw = 640 * s; x0 = x - bw / 2; top = y - 110 * s
+    d.rectangle([x0, top, x0 + bw, top + 34 * s], fill=C["steel2"], outline=C["blk"], width=4)
+    d.rectangle([x0 + bw, top - 170 * s, x0 + bw + 70 * s, top + 34 * s], fill=C["yel"], outline=C["blk"], width=4)  # кран-манипулятор
+    d.line([(x0 + bw + 35 * s, top - 160 * s), (x0 + bw - 120 * s, top - 300 * s)], fill=C["yel"], width=int(26 * s))
+    d.rectangle([x0 + bw + 70 * s, top - 150 * s, x0 + bw + 260 * s, top + 34 * s], fill=C["vest"], outline=C["blk"], width=4)  # кабина
+    d.rectangle([x0 + bw + 130 * s, top - 125 * s, x0 + bw + 240 * s, top - 50 * s], fill=C["win"])
+    for cx in (x0 + 110 * s, x0 + 250 * s, x0 + bw + 170 * s):
+        d.ellipse([cx - 48 * s, y - 96 * s, cx + 48 * s, y], fill=C["blk"]); d.ellipse([cx - 18 * s, y - 66 * s, cx + 18 * s, y - 30 * s], fill=C["steel"])
+    if e.get("posts", True):
+        for px in (x0 + 140 * s, x0 + 500 * s): d.rectangle([px - 9 * s, top - 260 * s, px + 9 * s, top], fill=C["red"], outline=C["blk"], width=3)
+
+def d_mast(d, e):
+    """Передвижная осветительная мачта: x — середина тележки, y — низ колёс, h — высота мачты, lit — фонари горят."""
+    x, y, h = e["x"], e["y"], e.get("h", 420)
+    d.rectangle([x - 90, y - 110, x + 90, y - 40], fill=C["yel"], outline=C["blk"], width=4)
+    for cx in (x - 50, x + 50): d.ellipse([cx - 34, y - 68, cx + 34, y], fill=C["blk"])
+    d.line([(x + 90, y - 60), (x + 170, y - 40)], fill=C["blk"], width=8)  # дышло
+    d.rectangle([x - 8, y - 110 - h, x + 8, y - 110], fill=C["steel"], outline=C["steel2"], width=2)
+    hy = y - 110 - h
+    if e.get("lit", True): d.ellipse([x - 120, hy - 70, x + 120, hy + 60], fill=(255, 235, 120, 110))
+    d.rectangle([x - 70, hy - 26, x + 70, hy + 14], fill=C["blk"])
+    for k in (-45, 0, 45): d.rectangle([x + k - 18, hy - 18, x + k + 18, hy + 6], fill=C["yel"] if e.get("lit", True) else C["steel"])
 
 def d_horn(d, e):
     """Сирена тревоги: x,y — центр, s."""
