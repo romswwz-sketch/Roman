@@ -22,6 +22,7 @@
   flame{x,y,s} (пламя, мерцает само) | smoke{x,y,s} (дым) | extinguisher{x,y,s} (огнетушитель) | weld{x,y,s} (искры сварки, мерцают)
   foam{x,y,w,h} (плиты горючего утеплителя, y — верх) | hvac{x,y,s} (наружный блок теплового насоса) | ladder{x,y1,y2,w} (лестница в разрезе) | lean{x,y,h,ang,w} (приставная лестница под углом) | horn{x,y,s} (сирена тревоги)
   flatbed{x,y,s,posts} (бортовая машина с манипулятором, стойки на платформе) | mast{x,y,h,lit} (передвижная осветительная мачта)
+  mewp{x,y,h} (ножничный подъёмник с люлькой: x — середина, y — низ, h — высота пола люльки)
   blocks{x,y,nx,ny,bw,bh} (штабель бетонных блоков на поддоне: x — середина, y — низ) | plan{x,y,s} (лист чертежа/проекта, x,y — центр)
   worker.mask: true — сварочная маска
   move.rot у любого элемента: поворот вокруг move.pivot (опрокидывание)
@@ -559,6 +560,19 @@ def d_mast(d, e):
     if e.get("lit", True): d.ellipse([x - 120, hy - 70, x + 120, hy + 60], fill=(255, 235, 120, 110))
     d.rectangle([x - 70, hy - 26, x + 70, hy + 14], fill=C["blk"])
     for k in (-45, 0, 45): d.rectangle([x + k - 18, hy - 18, x + k + 18, hy + 6], fill=C["yel"] if e.get("lit", True) else C["steel"])
+
+def d_mewp(d, e):
+    """Подъёмник с люлькой (ножничный): x — середина, y — низ колёс, h — высота пола люльки над землёй."""
+    x, y, h = e["x"], e["y"], e.get("h", 420); bw = 240
+    d.rectangle([x - bw / 2 + 10, y - 80, x + bw / 2 - 10, y - 30], fill=C["yel"], outline=C["blk"], width=4)
+    for cx in (x - 75, x + 75): d.ellipse([cx - 30, y - 60, cx + 30, y], fill=C["blk"])
+    top = y - h; n = 4; st = (h - 90) / n
+    for k in range(n):
+        a, b = y - 80 - k * st, y - 80 - (k + 1) * st
+        d.line([(x - 90, a), (x + 90, b)], fill=C["steel2"], width=10); d.line([(x + 90, a), (x - 90, b)], fill=C["steel2"], width=10)
+    d.rectangle([x - bw / 2, top - 10, x + bw / 2, top + 10], fill=C["yel"], outline=C["blk"], width=4)
+    for hh in (110, 55): d.rectangle([x - bw / 2, top - hh - 5, x + bw / 2, top - hh + 5], fill=C["yel"], outline=C["blk"], width=2)
+    for px in (x - bw / 2, x + bw / 2): d.rectangle([px - 6, top - 110, px + 6, top], fill=C["yel"])
 
 def d_horn(d, e):
     """Сирена тревоги: x,y — центр, s."""
